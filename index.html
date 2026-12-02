@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="個人投資管理系統：台股、ETF、定期定額、期貨與歷史績效">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>我的投資帳本</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div><div class="eyebrow">PERSONAL INVESTMENT OS</div><h1>我的投資帳本</h1></div><button id="installBtn" class="ghost" hidden>安裝 App</button></header>
+<nav class="tabs" aria-label="主選單">
+<button class="tab active" data-page="dashboard">總覽</button><button class="tab" data-page="assets">資產</button><button class="tab" data-page="trades">交易</button><button class="tab" data-page="dca">定期定額</button><button class="tab" data-page="futures">期貨</button><button class="tab" data-page="history">歷史績效</button><button class="tab" data-page="data">資料管理</button>
+</nav>
+<main>
+<section id="dashboard" class="page active">
+<div class="section-head"><div><p class="eyebrow">PORTFOLIO OVERVIEW</p><h2>投資總覽</h2></div><span class="pill" id="lastUpdated">本機資料</span></div>
+<div class="hero"><div class="muted">投資資產淨值（估算）</div><div class="big" id="netWorth">$0</div><div class="hero-row"><span>累計損益 <b id="totalPnl">$0</b></span><span>總報酬率 <b id="totalRoi">—</b></span></div></div>
+<div class="stats"><article><span>股票／ETF市值</span><b id="stockValue">$0</b></article><article><span>現金餘額</span><b id="cashValue">$0</b></article><article><span>期貨未平倉損益</span><b id="futurePnl">$0</b></article><article><span>累計股利</span><b id="dividends">$0</b></article></div>
+<article class="panel"><div class="panel-title"><h3>資產配置</h3><span class="muted small">依目前估值</span></div><div id="allocation" class="allocation"></div><div id="allocationLegend" class="legend"></div></article>
+<article class="panel"><div class="panel-title"><h3>持倉摘要</h3><button class="textbtn" data-go="assets">查看全部 →</button></div><div id="holdingSummary" class="empty">尚無持倉，先新增一筆交易。</div></article>
+<article class="panel"><div class="panel-title"><h3>近期交易</h3><button class="textbtn" data-go="trades">查看全部 →</button></div><div id="recentTrades" class="empty">尚無交易紀錄。</div></article>
+</section>
+<section id="assets" class="page">
+<div class="section-head"><div><p class="eyebrow">POSITIONS</p><h2>資產與持倉</h2></div><button class="primary" id="addAssetBtn">＋ 新增交易</button></div>
+<div class="filters"><select id="assetFilter"><option value="all">全部資產</option><option value="stock">股票</option><option value="etf">ETF</option></select><button class="secondary" id="refreshQuotes">更新行情</button></div>
+<div id="assetList" class="panel"></div>
+<div class="note">持倉數量與成本由交易紀錄推算；目前市值使用你輸入的最新價格。行情自動更新功能會依市場資料來源與網路跨域政策而異。</div>
+</section>
+<section id="trades" class="page">
+<div class="section-head"><div><p class="eyebrow">TRANSACTION LEDGER</p><h2>交易紀錄</h2></div><button class="primary" id="addTradeBtn">＋ 新增紀錄</button></div>
+<div class="filters"><select id="tradeFilter"><option value="all">全部交易</option><option value="buy">買進</option><option value="sell">賣出</option><option value="dividend">股利</option><option value="cash">現金異動</option></select><button class="secondary" id="exportTrades">匯出 CSV</button></div><div id="tradeList" class="panel"></div>
+</section>
+<section id="dca" class="page">
+<div class="section-head"><div><p class="eyebrow">DOLLAR-COST AVERAGING</p><h2>定期定額</h2></div><button class="primary" id="addDcaBtn">＋ 新增計畫</button></div>
+<div id="dcaList" class="cards"></div>
+<div class="panel"><h3>定期定額試算</h3><div class="form-grid"><label>每期投入金額<input id="simAmount" type="number" value="5000"></label><label>每期買入價格（示範）<input id="simPrice" type="number" value="100" step="0.01"></label><label>期數<input id="simPeriods" type="number" value="12"></label><label>目前價格<input id="simCurrent" type="number" value="110" step="0.01"></label></div><button class="secondary" id="runSim">計算試算</button><div id="simResult" class="result muted">輸入條件後計算；此試算假設每期價格相同。</div></div>
+</section>
+<section id="futures" class="page">
+<div class="section-head"><div><p class="eyebrow">DERIVATIVES LEDGER</p><h2>期貨交易</h2></div><button class="primary" id="addFutureBtn">＋ 新增期貨</button></div>
+<div class="stats"><article><span>累計已實現損益</span><b id="futureRealized">$0</b></article><article><span>未平倉損益</span><b id="futureUnrealized">$0</b></article><article><span>目前保證金占用</span><b id="marginUsed">$0</b></article><article><span>交易筆數</span><b id="futureCount">0</b></article></div>
+<div id="futureList" class="panel"></div><div class="note">期貨損益按「方向 × 價差 × 契約乘數 × 口數」計算，並扣除你填入的費用。保證金為資金占用估算，不等於最大可能損失。請自行確認契約規格與交易所公告。</div>
+</section>
+<section id="history" class="page">
+<div class="section-head"><div><p class="eyebrow">PERFORMANCE</p><h2>歷史績效</h2></div></div>
+<div class="panel"><div class="form-grid"><label>起始日期<input type="date" id="fromDate"></label><label>結束日期<input type="date" id="toDate"></label></div><button class="secondary" id="calcHistory">計算區間績效</button><div id="historyResult" class="result muted">請先輸入歷史資產快照或交易紀錄。</div></div>
+<div class="panel"><div class="panel-title"><h3>資產淨值歷史快照</h3><button class="primary" id="addSnapshot">＋ 記錄今日淨值</button></div><div id="snapshotList"></div></div>
+<div class="panel"><h3>績效指標說明</h3><p class="muted small">XIRR：考慮每筆投入與提領日期的資金加權年化報酬率。TWR：將外部資金流影響剔除後的時間加權報酬率。MDD：歷史淨值相對前高的最大跌幅。此版本先保存快照並提供基礎區間分析；完整 TWR/XIRR 需有準確的日期化現金流及期初期末估值。</p></div>
+</section>
+<section id="data" class="page">
+<div class="section-head"><div><p class="eyebrow">DATA & BACKUP</p><h2>資料管理</h2></div></div>
+<div class="panel"><h3>匯入交易 CSV</h3><p class="muted small">欄位：date,type,symbol,name,assetType,side,quantity,price,fee,tax,note。日期格式 YYYY-MM-DD。type 可為 trade、dividend、cash；assetType 可為 stock、etf、future。</p><input type="file" id="csvImport" accept=".csv,text/csv"><button class="secondary" id="downloadTemplate">下載 CSV 範本</button></div>
+<div class="panel"><h3>備份與還原</h3><p class="muted small">所有資料目前保存在此瀏覽器的本機儲存空間。清除瀏覽器資料或更換裝置前，請先匯出備份。</p><div class="button-row"><button class="secondary" id="backupBtn">匯出完整備份</button><label class="filebutton">匯入備份<input type="file" id="backupImport" accept=".json"></label><button class="danger" id="resetBtn">清除所有資料</button></div></div>
+<div class="panel"><h3>行情來源設定</h3><p class="muted small">本版本提供手動更新價格及 TWSE 公開資料嘗試讀取。公開行情服務可能調整網址、欄位或跨域政策；若讀取失敗，請手動更新價格。正式穩定的即時行情通常需要合法授權的行情 API 與安全的伺服器代理。</p><label>TWSE 公開資料來源<input id="quoteSource" value="https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"></label><button class="secondary" id="saveQuoteSource">儲存來源</button></div>
+<div class="panel"><h3>系統資訊</h3><div class="muted small">版本 1.0.0 · 離線優先 PWA · 新台幣計價 · 資料不會自動上傳雲端</div></div>
+</section>
+</main>
+<dialog id="tradeDialog"><form id="tradeForm" method="dialog"><div class="dialog-head"><h3 id="tradeDialogTitle">新增交易</h3><button type="button" class="iconbtn" data-close>✕</button></div><input type="hidden" id="editTradeId"><div class="form-grid">
+<label>日期<input required type="date" id="tDate"></label><label>交易類型<select id="tType"><option value="trade">買賣交易</option><option value="dividend">股利收入</option><option value="cash">現金異動</option></select></label>
+<label>代號／名稱<input id="tSymbol" placeholder="例如 2308" required></label><label>名稱<input id="tName" placeholder="例如 台達電"></label>
+<label>資產類別<select id="tAsset"><option value="stock">股票</option><option value="etf">ETF</option><option value="future">期貨（請至期貨頁管理）</option></select></label><label>方向<select id="tSide"><option value="buy">買進</option><option value="sell">賣出</option></select></label>
+<label>股數／單位<input type="number" min="0" step="any" id="tQty" value="100"></label><label>成交價格<input type="number" min="0" step="any" id="tPrice" value="100"></label>
+<label>手續費<input type="number" min="0" step="any" id="tFee" value="0"></label><label>交易稅<input type="number" min="0" step="any" id="tTax" value="0"></label>
+<label class="wide">備註<input id="tNote" placeholder="選填"></label></div><div class="dialog-actions"><button type="button" class="secondary" data-close>取消</button><button class="primary" type="submit">儲存紀錄</button></div></form></dialog>
+<dialog id="dcaDialog"><form id="dcaForm" method="dialog"><div class="dialog-head"><h3>新增定期定額計畫</h3><button type="button" class="iconbtn" data-close>✕</button></div><div class="form-grid"><label>代號<input required id="dSymbol"></label><label>名稱<input id="dName"></label><label>每期金額<input required type="number" min="1" id="dAmount"></label><label>頻率<select id="dFrequency"><option>每月</option><option>每週</option><option>每季</option></select></label><label>開始日期<input required type="date" id="dStart"></label><label>目前價格<input type="number" min="0" step="any" id="dPrice"></label></div><div class="dialog-actions"><button type="button" class="secondary" data-close>取消</button><button class="primary">建立計畫</button></div></form></dialog>
+<dialog id="futureDialog"><form id="futureForm" method="dialog"><div class="dialog-head"><h3>新增期貨紀錄</h3><button type="button" class="iconbtn" data-close>✕</button></div><input type="hidden" id="fId"><div class="form-grid"><label>日期<input required type="date" id="fDate"></label><label>契約<input required id="fSymbol" placeholder="例如 TX、MTX、TMF"></label><label>方向<select id="fSide"><option value="long">多單</option><option value="short">空單</option></select></label><label>狀態<select id="fStatus"><option value="open">未平倉</option><option value="closed">已平倉</option></select></label><label>口數<input required type="number" min="1" id="fQty" value="1"></label><label>進場價格<input required type="number" step="any" id="fEntry"></label><label>目前／出場價格<input required type="number" step="any" id="fMark"></label><label>契約乘數<input required type="number" min="0.01" step="any" id="fMultiplier" value="200"></label><label>保證金／口<input type="number" min="0" step="any" id="fMargin" value="0"></label><label>總費用<input type="number" min="0" step="any" id="fFee" value="0"></label></div><div class="dialog-actions"><button type="button" class="secondary" data-close>取消</button><button class="primary">儲存期貨</button></div></form></dialog>
+<div id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
